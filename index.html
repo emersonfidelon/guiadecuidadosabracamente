@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Em Breve — Guia Abraçamente</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cormorant Garamond', 'serif'],
+            body: ['DM Sans', 'sans-serif'],
+          },
+          colors: {
+            ink: '#0e0d0b',
+            parch: '#f5f0e8',
+            gold: '#c9a84c',
+            'gold-light': '#e8d5a3',
+            muted: '#7a7468',
+          },
+          animation: {
+            'fade-up': 'fadeUp 1.2s ease forwards',
+            'fade-in': 'fadeIn 1.6s ease forwards',
+            'pulse-slow': 'pulseSlow 3s ease-in-out infinite',
+            'line-grow': 'lineGrow 1.4s ease forwards',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            pulseSlow: {
+              '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
+              '50%': { opacity: '1', transform: 'scale(1.08)' },
+            },
+            lineGrow: {
+              '0%': { width: '0%' },
+              '100%': { width: '100%' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0e0d0b;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.07) 0%, transparent 70%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+
+    .delay-200 { animation-delay: 0.2s; animation-fill-mode: both; }
+    .delay-400 { animation-delay: 0.4s; animation-fill-mode: both; }
+    .delay-600 { animation-delay: 0.6s; animation-fill-mode: both; }
+    .delay-900 { animation-delay: 0.9s; animation-fill-mode: both; }
+    .delay-1200 { animation-delay: 1.2s; animation-fill-mode: both; }
+
+    .opacity-0-init { opacity: 0; }
+
+    .countdown-num {
+      font-feature-settings: "tnum";
+      font-variant-numeric: tabular-nums;
+    }
+
+    input::placeholder { color: #7a7468; }
+    input:focus { outline: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center font-body text-parch px-6 py-16 relative overflow-hidden">
+
+  <!-- Decorative orb -->
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full pointer-events-none"
+       style="background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);"></div>
+
+  <!-- Corner ornaments -->
+  <div class="absolute top-8 left-8 w-12 h-12 border-l border-t border-gold opacity-30"></div>
+  <div class="absolute top-8 right-8 w-12 h-12 border-r border-t border-gold opacity-30"></div>
+  <div class="absolute bottom-8 left-8 w-12 h-12 border-l border-b border-gold opacity-30"></div>
+  <div class="absolute bottom-8 right-8 w-12 h-12 border-r border-b border-gold opacity-30"></div>
+
+  <main class="max-w-xl w-full flex flex-col items-center text-center gap-8 z-10">
+
+    <!-- Logo / marca -->
+    <div class="opacity-0-init animate-fade-in delay-200">
+      <div class="flex items-center gap-3 mb-1">
+        <div class="h-px flex-1 bg-gold opacity-40"></div>
+        <span class="text-gold text-xs tracking-[0.4em] uppercase font-body font-light">Guia Abraçamente</span>
+        <div class="h-px flex-1 bg-gold opacity-40"></div>
+      </div>
+    </div>
+
+    <!-- Título principal -->
+    <div class="opacity-0-init animate-fade-up delay-400 flex flex-col gap-2">
+      <h1 class="font-display text-6xl sm:text-7xl font-light leading-none tracking-tight text-parch">
+        Em<br /><em class="italic text-gold-light">Breve</em>
+      </h1>
+    </div>
+
+    <!-- Linha decorativa animada -->
+    <div class="opacity-0-init animate-fade-in delay-600 w-full flex justify-center">
+      <div class="relative h-px w-32 bg-transparent overflow-hidden">
+        <div class="absolute inset-0 bg-gold animate-line-grow delay-600"></div>
+      </div>
+    </div>
+
+    <!-- Descrição -->
+    <p class="opacity-0-init animate-fade-up delay-600 font-body font-light text-muted text-base leading-relaxed max-w-sm">
+      Algo especial está sendo preparado com cuidado.<br/>
+      Volte em breve — você vai querer ver isso.
+    </p>
+
+    <!-- Countdown -->
+    <div class="opacity-0-init animate-fade-up delay-900 flex gap-6 sm:gap-10" id="countdown">
+      <div class="flex flex-col items-center gap-1">
+        <span class="countdown-num font-display text-4xl sm:text-5xl text-parch font-light" id="days">00</span>
+        <span class="text-muted text-xs tracking-widest uppercase">dias</span>
+      </div>
+      <div class="text-gold text-3xl font-light self-start mt-1 animate-pulse-slow">·</div>
+      <div class="flex flex-col items-center gap-1">
+        <span class="countdown-num font-display text-4xl sm:text-5xl text-parch font-light" id="hours">00</span>
+        <span class="text-muted text-xs tracking-widest uppercase">horas</span>
+      </div>
+      <div class="text-gold text-3xl font-light self-start mt-1 animate-pulse-slow">·</div>
+      <div class="flex flex-col items-center gap-1">
+        <span class="countdown-num font-display text-4xl sm:text-5xl text-parch font-light" id="minutes">00</span>
+        <span class="text-muted text-xs tracking-widest uppercase">min</span>
+      </div>
+      <div class="text-gold text-3xl font-light self-start mt-1 animate-pulse-slow">·</div>
+      <div class="flex flex-col items-center gap-1">
+        <span class="countdown-num font-display text-4xl sm:text-5xl text-parch font-light" id="seconds">00</span>
+        <span class="text-muted text-xs tracking-widest uppercase">seg</span>
+      </div>
+    </div>
+
+    <!-- Notificação -->
+    <div class="opacity-0-init animate-fade-up delay-1200 w-full max-w-sm">
+      <p class="text-muted text-xs tracking-widest uppercase mb-3">Avise-me quando chegar</p>
+      <form class="flex gap-0 w-full" onsubmit="handleSubmit(event)" id="form">
+        <input
+          type="email"
+          placeholder="seu@email.com"
+          required
+          class="flex-1 bg-transparent border border-gold border-opacity-30 text-parch text-sm font-body font-light px-4 py-3 placeholder-muted focus:border-opacity-70 transition-all duration-300 rounded-l-none"
+          style="border-right: none;"
+        />
+        <button
+          type="submit"
+          class="bg-gold text-ink text-xs tracking-widest uppercase font-body font-light px-5 py-3 hover:bg-gold-light transition-all duration-300 whitespace-nowrap"
+        >
+          Entrar
+        </button>
+      </form>
+      <p class="text-muted text-xs mt-2 opacity-60" id="form-msg"></p>
+    </div>
+
+    <!-- Rodapé -->
+    <div class="opacity-0-init animate-fade-in delay-1200 mt-4">
+      <p class="text-muted text-xs tracking-widest">
+        &copy; 2026 Guia Abraçamente
+      </p>
+    </div>
+
+  </main>
+
+  <script>
+    // Countdown para data alvo — ajuste aqui
+    const target = new Date('2026-08-01T00:00:00');
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function tick() {
+      const now = new Date();
+      const diff = target - now;
+      if (diff <= 0) {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
+      }
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      document.getElementById('days').textContent = pad(days);
+      document.getElementById('hours').textContent = pad(hours);
+      document.getElementById('minutes').textContent = pad(mins);
+      document.getElementById('seconds').textContent = pad(secs);
+    }
+
+    tick();
+    setInterval(tick, 1000);
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const msg = document.getElementById('form-msg');
+      msg.textContent = 'Perfeito! Você será notificado em breve.';
+      msg.style.color = '#c9a84c';
+      document.getElementById('form').reset();
+    }
+  </script>
+</body>
+</html>
